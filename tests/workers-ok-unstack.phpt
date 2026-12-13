@@ -15,5 +15,5 @@ $worker->stack(new class extends \pmmp\thread\Runnable {
 var_dump($worker->unstack());
 ?>
 --EXPECTF--
-object(%s@anonymous)#%d (%d) {
+object(%s@anonymous%0%s:%d$%x)#%d (%d) {
 }

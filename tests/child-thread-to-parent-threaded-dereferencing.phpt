@@ -23,8 +23,8 @@ $worker->start(\pmmp\thread\Thread::INHERIT_ALL);
 $worker->join();
 var_dump($worker);
 ?>
---EXPECT--
-object(pmmp\thread\Thread@anonymous)#2 (1) {
+--EXPECTF--
+object(pmmp\thread\Thread@anonymous%0%s:%d$%x)#2 (1) {
   ["array"]=>
   object(pmmp\thread\ThreadSafeArray)#3 (2) {
     ["sub"]=>

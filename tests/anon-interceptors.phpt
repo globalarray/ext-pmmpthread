@@ -43,13 +43,13 @@ class Test extends \pmmp\thread\Thread {
 }
 $thread = new Test();
 $thread->start(\pmmp\thread\Thread::INHERIT_ALL) && $thread->join();
---EXPECT--
+--EXPECTF--
 string(16) "Foo::__construct"
 string(16) "Bar::__construct"
 string(4) "buzz"
 string(11) "hello world"
 string(11) "hello world"
-object(pmmp\thread\ThreadSafe@anonymous)#4 (1) {
+object(pmmp\thread\ThreadSafe@anonymous%0%s:%d$%x)#4 (1) {
   ["buzz":"pmmp\thread\ThreadSafe@anonymous":private]=>
   string(11) "hello world"
 }

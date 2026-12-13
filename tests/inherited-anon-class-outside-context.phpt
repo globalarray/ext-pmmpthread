@@ -63,8 +63,8 @@ $test->synchronized(function() use ($test) : void{
 	$test->notify();
 });
 $test->join();
---EXPECT--
-object(pmmp\thread\Thread@anonymous)#3 (3) {
+--EXPECTF--
+object(pmmp\thread\Thread@anonymous%0%s:%d$%x)#3 (3) {
   ["pubProp"]=>
   NULL
   ["protProp":protected]=>
@@ -73,7 +73,7 @@ object(pmmp\thread\Thread@anonymous)#3 (3) {
   NULL
 }
 string(13) "anonymous run"
-object(pmmp\thread\Thread@anonymous)#4 (4) {
+object(pmmp\thread\Thread@anonymous%0%s:%d$%x)#4 (4) {
   ["pubProp"]=>
   NULL
   ["protProp":protected]=>

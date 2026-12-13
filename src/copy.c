@@ -716,9 +716,10 @@ zend_result pmmpthread_copy_closure(const pmmpthread_ident_t* owner, zend_closur
 	zend_string* zname;
 	zend_function* func_def = NULL;
 	zval this_zv;
+	ZVAL_UNDEF(&this_zv);
 
-	if (IS_THREADSAFE_CLASS_INSTANCE(&closure_obj->this_ptr)) {
-		if (!pmmpthread_object_connect(PMMPTHREAD_FETCH_FROM(Z_OBJ(closure_obj->this_ptr)), &this_zv)) {
+	if (closure_obj->this_ptr != NULL && instanceof_function(closure_obj->this_ptr->ce, pmmpthread_ce_thread_safe)) {
+		if (!pmmpthread_object_connect(PMMPTHREAD_FETCH_FROM(closure_obj->this_ptr), &this_zv)) {
 			if (!silent) {
 				zend_throw_exception_ex(
 					pmmpthread_ce_connection_exception, 0,
@@ -726,9 +727,8 @@ zend_result pmmpthread_copy_closure(const pmmpthread_ident_t* owner, zend_closur
 			}
 			return FAILURE;
 		}
-	} else {
-		ZVAL_UNDEF(&this_zv);
 	}
+	zend_object* this_object = Z_ISUNDEF(this_zv) ? NULL : Z_OBJ(this_zv);
 
 	if (closure_obj->func.common.fn_flags & ZEND_ACC_FAKE_CLOSURE) {
 		//fake closures behave as a pointer to another function, and share the original function's static variables
@@ -783,7 +783,7 @@ zend_result pmmpthread_copy_closure(const pmmpthread_ident_t* owner, zend_closur
 			func_def,
 			pmmpthread_prepare_single_class(owner, closure_obj->func.common.scope),
 			pmmpthread_prepare_single_class(owner, closure_obj->called_scope),
-			&this_zv
+			this_object
 		);
 	} else {
 		HashTable* static_variables = NULL;
@@ -822,7 +822,7 @@ zend_result pmmpthread_copy_closure(const pmmpthread_ident_t* owner, zend_closur
 			func_def,
 			pmmpthread_prepare_single_class(owner, closure_obj->func.common.scope),
 			pmmpthread_prepare_single_class(owner, closure_obj->called_scope),
-			&this_zv
+			this_object
 		);
 		if (static_variables != NULL) {
 			zend_closure* new_closure = (zend_closure*)Z_OBJ_P(pzval);

@@ -16,10 +16,10 @@ $c->join();
 
 var_dump(\pmmp\thread\Thread::getCurrentThread());
 ?>
---EXPECT--
+--EXPECTF--
 NULL
-object(pmmp\thread\Thread@anonymous)#2 (0) {
+object(pmmp\thread\Thread@anonymous%0%s:%d$%x)#2 (0) {
 }
-object(pmmp\thread\Thread@anonymous)#2 (0) {
+object(pmmp\thread\Thread@anonymous%0%s:%d$%x)#2 (0) {
 }
 NULL

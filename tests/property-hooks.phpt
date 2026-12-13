@@ -174,9 +174,9 @@ object(%s)#%d (2) {
 }
 int(1)
 bool(true)
-Property %s::$virtualOnlyGet is read-only
-Property %s::$virtualOnlySet is write-only
-Property %s::$virtualOnlySet is write-only
+Cannot write to get-only virtual property %s::$virtualOnlyGet
+Cannot read from set-only virtual property %s::$virtualOnlySet
+Cannot read from set-only virtual property %s::$virtualOnlySet
 int(5)
 bool(true)
 int(7)
@@ -236,9 +236,9 @@ object(%s)#%d (2) {
 }
 int(1)
 bool(true)
-Property %s::$virtualOnlyGet is read-only
-Property %s::$virtualOnlySet is write-only
-Property %s::$virtualOnlySet is write-only
+Cannot write to get-only virtual property %s::$virtualOnlyGet
+Cannot read from set-only virtual property %s::$virtualOnlySet
+Cannot read from set-only virtual property %s::$virtualOnlySet
 int(5)
 bool(true)
 int(7)

@@ -32,8 +32,8 @@ $worker->synchronized(function() use ($worker) : void{
 	}
 });
 ?>
---EXPECT--
-object(pmmp\thread\Runnable@anonymous)#3 (1) {
+--EXPECTF--
+object(pmmp\thread\Runnable@anonymous%0%s:%d$%x)#3 (1) {
   ["array"]=>
   object(pmmp\thread\ThreadSafeArray)#6 (2) {
     ["sub"]=>
