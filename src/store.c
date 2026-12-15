@@ -406,6 +406,13 @@ static inline void pmmpthread_store_update_local_property(zend_object* object, z
 			}
 		}
 		Z_TRY_ADDREF_P(value);
+	} else if (object->properties != NULL) {
+		/* A scalar write must discard any older cached string or object for this key. */
+		if (Z_TYPE_P(key) == IS_LONG) {
+			zend_hash_index_del(object->properties, Z_LVAL_P(key));
+		} else {
+			zend_hash_del(object->properties, Z_STR_P(key));
+		}
 	}
 }
 
